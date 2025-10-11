@@ -1,0 +1,16 @@
+language: python
+
+python:
+    - "3.9"
+
+install:
+  - pip install -r requirements.txt
+
+script:
+  - black --check .
+  - flake8 .
+  - coverage run --source=polls,pollsApp manage.py test
+
+after_success:
+  - coveralls
+
